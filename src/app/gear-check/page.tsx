@@ -36,7 +36,7 @@ export default function GearCheckPage() {
     formData.append('file', file);
 
     try {
-      const response = await fetch('http://127.0.0.1:8000/api/gear-check', {
+      const response = await fetch('https://adventure-backend-7rqw.onrender.com/api/gear-check', {
         method: 'POST',
         body: formData,
       });
