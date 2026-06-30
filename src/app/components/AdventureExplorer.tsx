@@ -337,28 +337,28 @@ export default function AdventureExplorer({ initialAdventures }: AdventureExplor
                 key={trip.id} 
                 className="bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/60 overflow-hidden flex flex-col group hover:-translate-y-1.5"
               >
-                {/* Image Banner */}
-                <div className="h-56 bg-cover bg-center w-full relative overflow-hidden" style={{ backgroundImage: `url('${trip.image}')` }}>
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
-                  <div className="absolute top-4 left-4 flex flex-col gap-1.5">
-                    <span className="bg-white/95 text-slate-900 backdrop-blur-sm text-[10px] font-black tracking-wider uppercase px-2.5 py-1.5 rounded-lg shadow-sm w-fit">
-                      {trip.category}
-                    </span>
-                    <span className={`text-white text-[10px] font-black tracking-wider uppercase px-2.5 py-1.5 rounded-lg shadow-sm w-fit ${
-                      trip.difficulty === 'Easy' ? 'bg-emerald-600' :
-                      trip.difficulty === 'Moderate' ? 'bg-amber-600' : 'bg-rose-600'
-                    }`}>
-                      {trip.difficulty}
+                <Link href={`/adventure/${trip.id}`} className="block overflow-hidden flex-1">
+                  {/* Image Banner */}
+                  <div className="h-56 bg-cover bg-center w-full relative overflow-hidden" style={{ backgroundImage: `url('${trip.image}')` }}>
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
+                    <div className="absolute top-4 left-4 flex flex-col gap-1.5">
+                      <span className="bg-white/95 text-slate-900 backdrop-blur-sm text-[10px] font-black tracking-wider uppercase px-2.5 py-1.5 rounded-lg shadow-sm w-fit">
+                        {trip.category}
+                      </span>
+                      <span className={`text-white text-[10px] font-black tracking-wider uppercase px-2.5 py-1.5 rounded-lg shadow-sm w-fit ${
+                        trip.difficulty === 'Easy' ? 'bg-emerald-600' :
+                        trip.difficulty === 'Moderate' ? 'bg-amber-600' : 'bg-rose-600'
+                      }`}>
+                        {trip.difficulty}
+                      </span>
+                    </div>
+                    <span className="absolute top-4 right-4 bg-orange-600 text-white text-[10px] font-black tracking-wider uppercase px-2.5 py-1.5 rounded-lg shadow-sm">
+                      {trip.tag}
                     </span>
                   </div>
-                  <span className="absolute top-4 right-4 bg-orange-600 text-white text-[10px] font-black tracking-wider uppercase px-2.5 py-1.5 rounded-lg shadow-sm">
-                    {trip.tag}
-                  </span>
-                </div>
 
-                {/* Card Body */}
-                <div className="p-6 flex-1 flex flex-col justify-between">
-                  <div className="space-y-2">
+                  {/* Card Body */}
+                  <div className="p-6 flex flex-col gap-2">
                     <div className="flex justify-between items-center">
                       <p className="text-[10px] text-slate-400 font-black tracking-widest uppercase">{trip.location}</p>
                       <div className="flex items-center gap-1 text-xs font-black text-amber-500">
@@ -377,9 +377,11 @@ export default function AdventureExplorer({ initialAdventures }: AdventureExplor
                       <span className="flex items-center gap-1 bg-slate-100 py-1 px-2 rounded-lg">🗺️ {trip.region}</span>
                     </div>
                   </div>
+                </Link>
 
-                  {/* Actions */}
-                  <div className="flex justify-between items-center pt-5 border-t border-slate-100 mt-6 gap-2">
+                {/* Actions */}
+                <div className="p-6 pt-0">
+                  <div className="flex justify-between items-center pt-5 border-t border-slate-100 gap-2">
                     <div>
                       <p className="text-[9px] text-slate-400 uppercase font-black tracking-wider">All Inclusive Price</p>
                       <span className="font-black text-2xl text-slate-900">₹{trip.price}</span>
